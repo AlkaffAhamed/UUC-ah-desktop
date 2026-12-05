@@ -1,0 +1,101 @@
+{
+  "length": {
+    "label": "Length",
+    "color": "green",
+    "units": [
+      {
+        "id": "m",
+        "label": "Metre (m)"
+      },
+      {
+        "id": "cm",
+        "label": "Centimetre (cm)"
+      },
+      {
+        "id": "ft",
+        "label": "Foot (ft)"
+      },
+      {
+        "id": "in",
+        "label": "Inch (in)"
+      }
+    ],
+    "matrix": [
+      [1, 100, "x * 1250 / 381", "x * 5000 / 127"],
+      [0.01, 1, "x * 25 / 762", "x * 50 / 127"],
+      [0.3048, 30.48, 1, 12],
+      [0.0254, 2.54, "x / 12", 1]
+    ],
+    "groups": [
+      {
+        "id": "mixed",
+        "label": "Mixed Length",
+        "units": ["m", "cm", "ft", "in"]
+      },
+      {
+        "id": "imperial",
+        "label": "Imperial",
+        "units": ["ft", "in"]
+      }
+    ]
+  },
+  "temperature": {
+    "label": "Temperature",
+    "color": "orange",
+    "units": [
+      {
+        "id": "C",
+        "label": "Celsius (°C)"
+      },
+      {
+        "id": "F",
+        "label": "Fahrenheit (°F)"
+      },
+      {
+        "id": "K",
+        "label": "Kelvin (K)"
+      },
+      {
+        "id": "R",
+        "label": "Rankine (°R)"
+      }
+    ],
+    "matrix": [
+      [1, "x * 9 / 5 + 32", "x + 273.15", "(x + 273.15) * 9 / 5"],
+      ["(x - 32) * 5 / 9", 1, "(x - 32) * 5 / 9 + 273.15", "x + 459.67"],
+      ["x - 273.15", "(x - 273.15) * 9 / 5 + 32", 1, "x * 9 / 5"],
+      ["x * 5 / 9 - 273.15", "x - 459.67", "x * 5 / 9", 1]
+    ],
+    "groups": [
+      {
+        "id": "absolute",
+        "label": "Absolute Scales",
+        "units": ["K", "R"]
+      }
+    ]
+  },
+  "fuel_economy": {
+    "label": "Fuel Economy",
+    "color": "cyan",
+    "units": [
+      {
+        "id": "km_L",
+        "label": "km/L"
+      },
+      {
+        "id": "L_100km",
+        "label": "L/100 km"
+      },
+      {
+        "id": "mpg_US",
+        "label": "mpg (US)"
+      }
+    ],
+    "matrix": [
+      [1, "100 / x", "x * 112903 / 48000"],
+      ["100 / x", 1, "112903 / (480 * x)"],
+      ["x * 48000 / 112903", "112903 / (480 * x)", 1]
+    ],
+    "groups": []
+  }
+}
